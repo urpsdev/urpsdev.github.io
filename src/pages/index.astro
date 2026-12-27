@@ -1,0 +1,300 @@
+---
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import ClientTile from '../components/ClientTile.astro';
+import { company, registrations, faqs } from '../data/company';
+import formation from '../assets/photos/formation.jpg';
+import ceremonial from '../assets/photos/ceremonial.jpg';
+import salute from '../assets/photos/salute.jpg';
+import hospital from '../assets/photos/hospital.jpg';
+import careHospital from '../assets/photos/care-hospital.jpg';
+import malgudi from '../assets/photos/malgudi-homes.jpg';
+import bhagirathi from '../assets/photos/bhagirathi-enclave.jpg';
+import waterTower from '../assets/photos/water-tower.jpg';
+import pankaj from '../assets/team/pankaj-pathak.jpg';
+import amresh from '../assets/team/amresh-yadav.jpg';
+
+const clients = await getCollection('clients');
+const featured = clients
+  .filter((c) => c.data.featured)
+  .sort((a, b) => a.data.featured! - b.data.featured!);
+
+const services = [
+  {
+    name: 'Security guards',
+    text: 'Armed and unarmed guards for offices, housing societies, hospitals, schools, warehouses, malls, industrial sites and events.',
+  },
+  {
+    name: 'Manpower supply',
+    text: 'Housekeeping staff, loaders, machine operators, site helpers and admin staff for day-to-day operations.',
+  },
+  {
+    name: 'Property and site support',
+    text: 'Site security, property management support and on-ground coordination for builders and property owners.',
+  },
+];
+
+const standards = [
+  ['Verified', 'Guards are deployed with KYC and police verification.'],
+  ['Trained', 'Structured training and onboarding for guards and site staff.'],
+  ['Supervised', 'Operations and field supervision run 24 hours a day, 7 days a week.'],
+  ['Replaced', 'For critical sites we can coordinate a replacement within the same day.'],
+  ['Reported', 'You get regular reporting, and sites are audited.'],
+];
+
+const photos = [
+  { src: salute, caption: 'Drill at a housing society', wide: true },
+  { src: hospital, caption: 'Team at a hospital intensive care unit', wide: true },
+  { src: careHospital, caption: 'Care Hospital' },
+  { src: malgudi, caption: 'Malgudi Homes, Lucknow' },
+  { src: bhagirathi, caption: 'Bhagirathi Enclave, Lucknow' },
+  { src: waterTower, caption: 'Water supply site' },
+];
+
+const team = [
+  { src: pankaj, name: 'Pankaj Pathak', role: 'Founder' },
+  { src: amresh, name: 'Amresh Yadav', role: 'Director' },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'LocalBusiness',
+    name: company.name,
+    legalName: company.legalName,
+    url: `${company.url}/`,
+    logo: `${company.url}/icon-512.png`,
+    image: `${company.url}/og.jpg`,
+    telephone: company.phones[0].tel,
+    email: company.email,
+    foundingDate: '2020',
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: 'G-40, Keshav Complex, Faizabad Road, Sanjay Gandhi Puram',
+      addressLocality: 'Lucknow',
+      addressRegion: 'UP',
+      postalCode: '226016',
+      addressCountry: 'IN',
+    },
+    areaServed: 'Uttar Pradesh, India',
+    sameAs: [
+      'https://www.justdial.com/Lucknow/Urban-and-Rural-Protection-Services-Pvt-Ltd-Near-Lekhraj-Metro-Station-Indira-Nagar-Lucknow/0522PX522-X522-210217125450-M3U9_BZDET',
+      'https://www.zaubacorp.com/company/URBAN-AND-RURAL-PROTECTION-SERVICES-PRIVATE-LIMITED/U93090UP2020PTC130139',
+    ],
+    makesOffer: services.map((s) => ({
+      '@type': 'Offer',
+      itemOffered: { '@type': 'Service', name: s.name, areaServed: 'Uttar Pradesh' },
+    })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  },
+];
+---
+
+<Base
+  title="Security Guard Services in Lucknow | URPS"
+  description="PSARA-licensed security guards and manpower supply in Lucknow and across Uttar Pradesh. Verified, trained staff with 24x7 supervision by URPS."
+  path="/"
+>
+  <script is:inline type="application/ld+json" slot="head" set:html={JSON.stringify(jsonLd)} />
+
+  <section class="hero">
+    <div class="wrap hero__text">
+      <h1>Security guard services in Lucknow and across Uttar Pradesh</h1>
+      <div>
+        <p>
+          URPS is a PSARA-licensed agency. We supply verified, trained guards and manpower to government departments,
+          builders, hospitals, schools and housing societies.
+        </p>
+        <div class="actions">
+          <a class="button button--red" href="#contact-us">Request a quote</a>
+          <a class="button button--line" href={`tel:${company.phones[0].tel}`}>Call {company.phones[0].label}</a>
+        </div>
+      </div>
+    </div>
+    <div class="wrap">
+      <Image
+        class="hero__photo"
+        src={formation}
+        alt="Uniformed URPS guards standing in formation with two supervisors in front"
+        widths={[480, 800, 1272]}
+        sizes="(min-width: 1280px) 1200px, 100vw"
+        loading="eager"
+        fetchpriority="high"
+      />
+    </div>
+  </section>
+
+  <section class="section wrap" id="portfolio">
+    <div class="section__head">
+      <h2>Who we work with</h2>
+      <a class="more" href="/clients.html">See all {clients.length} clients by sector</a>
+    </div>
+    <ul class="clients">{featured.map((client) => <ClientTile client={client} />)}</ul>
+  </section>
+
+  <section class="section wrap services" id="services">
+    <Image
+      class="services__photo"
+      src={ceremonial}
+      alt="Three URPS guards in ceremonial uniform at a residential complex"
+      widths={[400, 700, 960]}
+      sizes="(min-width: 900px) 460px, 100vw"
+    />
+    <div>
+      <h2>What we provide</h2>
+      <dl class="services__list">
+        {services.map((s) => (
+          <div>
+            <dt>{s.name}</dt>
+            <dd>{s.text}</dd>
+          </div>
+        ))}
+      </dl>
+      <p class="note">
+        URPS also builds software: web and mobile apps, APIs, cloud and automation. <a href="#contact-us">Ask about IT services</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="section wrap">
+    <h2>How we keep a site covered</h2>
+    <dl class="standards">
+      {standards.map(([name, text]) => (
+        <div>
+          <dt>{name}</dt>
+          <dd>{text}</dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+
+  <section class="band" id="compliance">
+    <div class="wrap band__grid">
+      <div>
+        <h2>Licences and registrations</h2>
+        <p>For tenders and vendor onboarding, ask us for certificate copies and we will share them with your team.</p>
+        <a class="button button--line" href="#contact-us">Request documents</a>
+      </div>
+      <table>
+        <caption class="visually-hidden">URPS licences and registrations</caption>
+        <thead class="visually-hidden">
+          <tr><th scope="col">Registration</th><th scope="col">What it covers</th><th scope="col">Number</th></tr>
+        </thead>
+        <tbody>
+          {registrations.map((r) => (
+            <tr>
+              <th scope="row">{r.name}</th>
+              <td>{r.covers}</td>
+              <td class:list={{ muted: !r.number }}>{r.number ?? 'Copy on request'}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section wrap">
+    <h2>Our teams on site</h2>
+    <div class="photos">
+      {photos.map((p) => (
+        <figure class:list={{ wide: p.wide }}>
+          <Image src={p.src} alt={`URPS guards: ${p.caption}`} widths={[360, 640, 960]} sizes={p.wide ? '(min-width: 900px) 590px, 100vw' : '(min-width: 900px) 290px, 50vw'} />
+          <figcaption>{p.caption}</figcaption>
+        </figure>
+      ))}
+    </div>
+  </section>
+
+  <section class="section wrap about" id="about">
+    <div>
+      <h2>Based in Lucknow, working since 2017</h2>
+      <p>
+        URPS began operating in 2017 and became a private limited company in 2020. We deploy armed and unarmed guards at
+        corporate, residential, hospital, industrial and event sites, backed by round-the-clock supervision, quick
+        replacement and clear reporting.
+      </p>
+      <p>Our aim is to be the security agency that clients across the country trust first, through commitment, discipline and close coordination.</p>
+    </div>
+    <ul class="team">
+      {team.map((t) => (
+        <li>
+          <Image src={t.src} alt="" width={200} height={200} densities={[1, 2]} />
+          <strong>{t.name}</strong>
+          <span>{t.role}</span>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="section wrap faq" id="faq">
+    <h2>Common questions</h2>
+    <div>
+      {faqs.map((f) => (
+        <details>
+          <summary>{f.q}</summary>
+          <p>{f.a}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <section class="contact" id="contact-us">
+    <div class="wrap contact__grid">
+      <div>
+        <h2>Tell us about your site</h2>
+        <p>We typically reply within 24 hours. For something urgent, call us.</p>
+        <dl class="contact__details">
+          <div>
+            <dt>Phone</dt>
+            <dd>{company.phones.map((p) => <a href={`tel:${p.tel}`}>{p.label}</a>)}</dd>
+          </div>
+          <div>
+            <dt>WhatsApp</dt>
+            <dd><a href={company.whatsapp} rel="noopener">Start a chat</a></dd>
+          </div>
+          <div>
+            <dt>Email</dt>
+            <dd><a href={`mailto:${company.email}`}>{company.email}</a></dd>
+          </div>
+          <div>
+            <dt>Head office</dt>
+            <dd>{company.address}<a href={company.directions} rel="noopener">Get directions</a></dd>
+          </div>
+        </dl>
+      </div>
+
+      <form action={`https://formsubmit.co/${company.email}`} method="POST">
+        <input type="hidden" name="_subject" value="URPS website enquiry" />
+        <input type="hidden" name="_template" value="table" />
+        <input type="hidden" name="_captcha" value="false" />
+        <input type="hidden" name="_next" value={`${company.url}/thank-you.html`} />
+        <input class="visually-hidden" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <label>Your name <input name="name" autocomplete="name" minlength="2" maxlength="80" required /></label>
+        <label>Organisation <span class="optional">(optional)</span> <input name="organisation" autocomplete="organization" maxlength="120" /></label>
+        <label>Phone <input type="tel" name="phone" autocomplete="tel" pattern="[0-9+\(\)\s\-]{7,20}" title="Enter a valid phone number" maxlength="20" required /></label>
+        <label>Email <input type="email" name="email" autocomplete="email" required /></label>
+        <label>
+          What do you need?
+          <select name="service">
+            {services.map((s) => <option>{s.name}</option>)}
+            <option>Licence and registration documents</option>
+            <option>Software and IT services</option>
+          </select>
+        </label>
+        <label>Site location <span class="optional">(optional)</span> <input name="site_location" maxlength="120" /></label>
+        <label class="full">Details <textarea name="message" rows="4" minlength="10" maxlength="1000" placeholder="For example: 6 guards, day and night shifts, starting next month" required></textarea></label>
+        <label class="check full"><input type="checkbox" name="consent" value="yes" required /> <span>I agree to be contacted by URPS by phone or email. See our <a href="/privacy.html">privacy policy</a>.</span></label>
+        <button class="button button--red" type="submit">Send enquiry</button>
+      </form>
+    </div>
+  </section>
+</Base>
