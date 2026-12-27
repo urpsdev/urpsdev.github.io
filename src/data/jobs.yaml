@@ -1,0 +1,40 @@
+# Roles shown on the Careers page. To add one, copy a block and change it:
+#
+#   short-name-with-dashes:
+#     title: Role name
+#     titleHindi: भूमिका का नाम     (optional)
+#     about: One sentence about the work.
+#     city: Lucknow                (optional)
+#     openings: 10                 (optional)
+#
+# Remove a block when you stop hiring for that role.
+
+security-guard:
+  title: Security guard
+  titleHindi: सुरक्षा गार्ड
+  about: Guard duty at offices, housing societies, hospitals, schools and industrial sites.
+
+armed-guard:
+  title: Armed guard
+  titleHindi: सशस्त्र गार्ड (गनमैन)
+  about: Armed duty at client sites that need it.
+
+housekeeping:
+  title: Housekeeping staff
+  titleHindi: हाउसकीपिंग स्टाफ
+  about: Cleaning and upkeep at client sites.
+
+loader:
+  title: Loader or site helper
+  titleHindi: लोडर / साइट हेल्पर
+  about: Loading, unloading and general help at warehouses and project sites.
+
+machine-operator:
+  title: Machine operator
+  titleHindi: मशीन ऑपरेटर
+  about: Operating equipment at client sites.
+
+admin-staff:
+  title: Admin staff
+  titleHindi: एडमिन स्टाफ
+  about: Office and site administration work.

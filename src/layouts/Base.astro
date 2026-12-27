@@ -15,10 +15,11 @@ interface Props {
 const { title, description, path, noindex = false } = Astro.props;
 const canonical = new URL(path, company.url).href;
 const nav = [
-  ['Services', '/#services'],
+  ['Services', '/services.html'],
   ['Clients', '/clients.html'],
-  ['Compliance', '/#compliance'],
-  ['About', '/#about'],
+  ['Compliance', '/compliance.html'],
+  ['About', '/about.html'],
+  ['Careers', '/careers.html'],
 ];
 ---
 
@@ -59,7 +60,7 @@ const nav = [
         <nav id="site-nav" class="site-nav" aria-label="Main">
           {nav.map(([label, href]) => <a href={href} aria-current={href === path ? 'page' : undefined}>{label}</a>)}
           <a class="site-nav__phone" href={`tel:${company.phones[0].tel}`}>{company.phones[0].label}</a>
-          <a class="button button--red" href="/#contact-us">Request a quote</a>
+          <a class="button button--red" href="/contact.html" aria-current={path === '/contact.html' ? 'page' : undefined}>Request a quote</a>
         </nav>
       </div>
     </header>
@@ -74,11 +75,8 @@ const nav = [
           <p>CIN {registrations.find((r) => r.name.includes('CIN'))?.number}</p>
         </div>
         <ul>
-          <li><a href="/#services">Services</a></li>
-          <li><a href="/clients.html">Clients</a></li>
-          <li><a href="/#compliance">Compliance</a></li>
-          <li><a href="/#about">About</a></li>
-          <li><a href="/#contact-us">Contact</a></li>
+          {nav.map(([label, href]) => <li><a href={href}>{label}</a></li>)}
+          <li><a href="/contact.html">Contact</a></li>
         </ul>
         <ul>
           {company.phones.map((p) => <li><a href={`tel:${p.tel}`}>{p.label}</a></li>)}

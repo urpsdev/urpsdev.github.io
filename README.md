@@ -7,8 +7,9 @@ Website of Urban And Rural Protection Services. A static site built with [Astro]
 | To change | Edit |
 | --- | --- |
 | Clients | `src/data/clients.yaml` (logos go in `src/assets/clients`) |
-| Phone, email, address, licence numbers, FAQs | `src/data/company.ts` |
-| Home page text and photos | `src/pages/index.astro` |
+| Jobs on the Careers page | `src/data/jobs.yaml` |
+| Phone, email, address, services, licence numbers, FAQs | `src/data/company.ts` |
+| Page text and photos | `src/pages/`, one file per page |
 | Colours and layout | `src/styles/global.css` |
 
 Instructions for adding a client are at the top of `clients.yaml`. You can edit it directly on GitHub. The build stops with an error if a sector is misspelled or a logo file is missing, so a bad entry never reaches the live site.

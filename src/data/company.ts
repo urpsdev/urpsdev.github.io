@@ -14,6 +14,32 @@ export const company = {
     'https://www.google.com/maps?daddr=G-40,+Keshav+Complex,+Faizabad+Road,+Sanjay+Gandhi+Puram,+Lucknow,+226016',
 };
 
+export const services = [
+  {
+    id: 'security-guards',
+    name: 'Security guards',
+    text: 'Armed and unarmed guards for offices, housing societies, hospitals, schools, warehouses, malls, industrial sites and events.',
+  },
+  {
+    id: 'manpower',
+    name: 'Manpower supply',
+    text: 'Housekeeping staff, loaders, machine operators, site helpers and admin staff for day-to-day operations.',
+  },
+  {
+    id: 'property',
+    name: 'Property and site support',
+    text: 'Site security, property management support and on-ground coordination for builders and property owners.',
+  },
+];
+
+export const standards = [
+  ['Verified', 'Guards are deployed with KYC and police verification.'],
+  ['Trained', 'Structured training and onboarding for guards and site staff.'],
+  ['Supervised', 'Operations and field supervision run 24 hours a day, 7 days a week.'],
+  ['Replaced', 'For critical sites we can coordinate a replacement within the same day.'],
+  ['Reported', 'You get regular reporting, and sites are audited.'],
+];
+
 // Add `number` when you have it and it appears on the site.
 export const registrations: { name: string; covers: string; number?: string }[] = [
   { name: 'PSARA licence', covers: 'Private security agency' },
