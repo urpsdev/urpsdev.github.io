@@ -1,0 +1,71 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Closing from '../components/Closing.astro';
+import salute from '../assets/photos/salute.jpg';
+import hospital from '../assets/photos/hospital.jpg';
+import careHospital from '../assets/photos/care-hospital.jpg';
+import malgudi from '../assets/photos/malgudi-homes.jpg';
+import bhagirathi from '../assets/photos/bhagirathi-enclave.jpg';
+import waterTower from '../assets/photos/water-tower.jpg';
+import pankaj from '../assets/team/pankaj-pathak.jpg';
+import amresh from '../assets/team/amresh-yadav.jpg';
+
+const photos = [
+  { src: salute, caption: 'Drill at a housing society', wide: true },
+  { src: hospital, caption: 'Team at a hospital intensive care unit', wide: true },
+  { src: careHospital, caption: 'Care Hospital' },
+  { src: malgudi, caption: 'Malgudi Homes, Lucknow' },
+  { src: bhagirathi, caption: 'Bhagirathi Enclave, Lucknow' },
+  { src: waterTower, caption: 'Water supply site' },
+];
+
+const team = [
+  { src: pankaj, name: 'Pankaj Pathak', role: 'Founder' },
+  { src: amresh, name: 'Amresh Yadav', role: 'Director' },
+];
+---
+
+<Base
+  title="About URPS | Security Agency in Lucknow since 2017"
+  description="Urban And Rural Protection Services is a Lucknow-based security and manpower company, operating since 2017 and incorporated in 2020."
+  path="/about.html"
+>
+  <PageHead title="About URPS" text="A Lucknow-based security and manpower company, working across Uttar Pradesh since 2017." />
+
+  <section class="section wrap about">
+    <div>
+      <h2>Who we are</h2>
+      <p>
+        URPS began operating in 2017 and became a private limited company in 2020. We deploy armed and unarmed guards at
+        corporate, residential, hospital, industrial and event sites, backed by round-the-clock supervision, quick
+        replacement and clear reporting.
+      </p>
+      <p>Our aim is to be the security agency that clients across the country trust first, through commitment, discipline and close coordination.</p>
+    </div>
+    <ul class="team">
+      {team.map((t) => (
+        <li>
+          <Image src={t.src} alt="" width={200} height={200} densities={[1, 2]} />
+          <strong>{t.name}</strong>
+          <span>{t.role}</span>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="section wrap">
+    <h2>Our teams on site</h2>
+    <div class="photos">
+      {photos.map((p) => (
+        <figure class:list={{ wide: p.wide }}>
+          <Image src={p.src} alt={`URPS guards: ${p.caption}`} widths={[360, 640, 960]} sizes={p.wide ? '(min-width: 900px) 590px, 100vw' : '(min-width: 900px) 290px, 50vw'} />
+          <figcaption>{p.caption}</figcaption>
+        </figure>
+      ))}
+    </div>
+  </section>
+
+  <div class="wrap section"><Closing title="Tell us what your site needs" /></div>
+</Base>

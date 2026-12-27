@@ -1,0 +1,68 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import FormSettings from '../components/FormSettings.astro';
+import { company, services } from '../data/company';
+---
+
+<Base
+  title="Contact URPS | Request a Security Guard Quote"
+  description="Request a quote for security guards or manpower in Lucknow and Uttar Pradesh. Call, WhatsApp or send an enquiry to URPS."
+  path="/contact.html"
+>
+  <PageHead title="Tell us about your site" text="We typically reply within 24 hours. For something urgent, call us." />
+  <section class="contact">
+    <div class="wrap contact__grid">
+      <dl class="contact__details">
+        <div>
+          <dt>Phone</dt>
+          <dd>{company.phones.map((p) => <a href={`tel:${p.tel}`}>{p.label}</a>)}</dd>
+        </div>
+        <div>
+          <dt>WhatsApp</dt>
+          <dd><a href={company.whatsapp} rel="noopener">Start a chat</a></dd>
+        </div>
+        <div>
+          <dt>Email</dt>
+          <dd><a href={`mailto:${company.email}`}>{company.email}</a></dd>
+        </div>
+        <div>
+          <dt>Head office</dt>
+          <dd>{company.address}<a href={company.directions} rel="noopener">Get directions</a></dd>
+        </div>
+        <div>
+          <dt>Looking for work?</dt>
+          <dd><a href="/careers.html">Apply on the careers page</a></dd>
+        </div>
+      </dl>
+
+      <form action={`https://formsubmit.co/${company.email}`} method="POST">
+        <FormSettings subject="URPS website enquiry" next="/thank-you.html" />
+        <label>Your name <input name="name" autocomplete="name" minlength="2" maxlength="80" required /></label>
+        <label>Organisation <span class="optional">(optional)</span> <input name="organisation" autocomplete="organization" maxlength="120" /></label>
+        <label>Phone <input type="tel" name="phone" autocomplete="tel" pattern="[0-9+\(\)\s\-]{7,20}" title="Enter a valid phone number" maxlength="20" required /></label>
+        <label>Email <input type="email" name="email" autocomplete="email" required /></label>
+        <label>
+          What do you need?
+          <select name="service">
+            {services.map((s) => <option data-need={s.id}>{s.name}</option>)}
+            <option data-need="documents">Licence documents</option>
+            <option data-need="it">Software and IT services</option>
+          </select>
+        </label>
+        <label>Site location <span class="optional">(optional)</span> <input name="site_location" maxlength="120" /></label>
+        <label class="full">Details <textarea name="message" rows="4" minlength="10" maxlength="1000" placeholder="For example: 6 guards, day and night shifts, starting next month" required></textarea></label>
+        <label class="check full"><input type="checkbox" name="consent" value="yes" required /> <span>I agree to be contacted by URPS by phone or email. See our <a href="/privacy.html">privacy policy</a>.</span></label>
+        <button class="button button--red" type="submit">Send enquiry</button>
+      </form>
+    </div>
+  </section>
+</Base>
+
+<script>
+  // Links such as /contact.html?need=documents preselect the matching option.
+  const need = new URLSearchParams(location.search).get('need');
+  document.querySelectorAll<HTMLOptionElement>('option[data-need]').forEach((o) => {
+    if (o.dataset.need === need) o.selected = true;
+  });
+</script>

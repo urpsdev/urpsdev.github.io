@@ -1,0 +1,16 @@
+---
+// Hidden FormSubmit settings shared by every form.
+import { company } from '../data/company';
+
+interface Props {
+  subject: string;
+  next: string;
+}
+const { subject, next } = Astro.props;
+---
+
+<input type="hidden" name="_subject" value={subject} />
+<input type="hidden" name="_template" value="table" />
+<input type="hidden" name="_captcha" value="false" />
+<input type="hidden" name="_next" value={`${company.url}${next}`} />
+<input class="visually-hidden" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" />

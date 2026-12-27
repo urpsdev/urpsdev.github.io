@@ -1,6 +1,16 @@
 import { company } from '../data/company';
 
-const paths = ['/', '/clients.html', '/privacy.html', '/terms.html'];
+const paths = [
+  '/',
+  '/services.html',
+  '/clients.html',
+  '/compliance.html',
+  '/about.html',
+  '/careers.html',
+  '/contact.html',
+  '/privacy.html',
+  '/terms.html',
+];
 
 export const GET = () =>
   new Response(

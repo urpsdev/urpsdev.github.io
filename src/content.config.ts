@@ -17,4 +17,17 @@ const clients = defineCollection({
     .strict(),
 });
 
-export const collections = { clients };
+const jobs = defineCollection({
+  loader: file('src/data/jobs.yaml'),
+  schema: z
+    .object({
+      title: z.string().min(2),
+      titleHindi: z.string().optional(),
+      about: z.string().min(10),
+      city: z.string().optional(),
+      openings: z.number().int().positive().optional(),
+    })
+    .strict(),
+});
+
+export const collections = { clients, jobs };

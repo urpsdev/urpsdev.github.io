@@ -1,0 +1,98 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Standards from '../components/Standards.astro';
+import Closing from '../components/Closing.astro';
+import { faqs } from '../data/company';
+import salute from '../assets/photos/salute.jpg';
+import bhagirathi from '../assets/photos/bhagirathi-enclave.jpg';
+import waterTower from '../assets/photos/water-tower.jpg';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
+const photoSizes = '(min-width: 900px) 560px, 100vw';
+---
+
+<Base
+  title="Security Guard and Manpower Services in Uttar Pradesh | URPS"
+  description="Armed and unarmed security guards, housekeeping, loaders, operators and property support for sites in Lucknow and across Uttar Pradesh."
+  path="/services.html"
+>
+  <script is:inline type="application/ld+json" slot="head" set:html={JSON.stringify(jsonLd)} />
+  <PageHead title="Services" text="Guards, site staff and property support, supplied and supervised by one team." />
+
+  <div class="wrap">
+    <section class="service" id="security-guards">
+      <div>
+        <h2>Security guards</h2>
+        <p>Trained armed and unarmed guards, deployed with KYC and police verification and supervised day and night.</p>
+        <ul class="ticks">
+          <li>Corporate offices</li>
+          <li>Housing societies</li>
+          <li>Hospitals</li>
+          <li>Schools</li>
+          <li>Industrial sites</li>
+          <li>Warehouses</li>
+          <li>Retail and malls</li>
+          <li>Events</li>
+        </ul>
+        <a class="button button--red" href="/contact.html?need=security-guards">Request guards</a>
+      </div>
+      <Image src={salute} alt="URPS guards saluting during a drill at a housing society" widths={[480, 800, 1200]} sizes={photoSizes} />
+    </section>
+
+    <section class="service" id="manpower">
+      <div>
+        <h2>Manpower supply</h2>
+        <p>Staff for day-to-day operations, including short-notice requirements at project and commercial sites.</p>
+        <ul class="ticks">
+          <li>Housekeeping staff</li>
+          <li>Loaders</li>
+          <li>Machine operators</li>
+          <li>Site helpers</li>
+          <li>Admin staff</li>
+        </ul>
+        <a class="button button--red" href="/contact.html?need=manpower">Request manpower</a>
+      </div>
+      <Image src={waterTower} alt="A URPS guard at a water supply project site" widths={[480, 800]} sizes={photoSizes} />
+    </section>
+
+    <section class="service" id="property">
+      <div>
+        <h2>Property and site support</h2>
+        <p>For builders and property owners who want security and on-ground coordination handled together.</p>
+        <ul class="ticks">
+          <li>Site security</li>
+          <li>Property management support</li>
+          <li>On-ground coordination</li>
+        </ul>
+        <a class="button button--red" href="/contact.html?need=property">Discuss your property</a>
+      </div>
+      <Image src={bhagirathi} alt="The URPS team at Bhagirathi Enclave, Lucknow" widths={[480, 800, 1200]} sizes={photoSizes} />
+    </section>
+  </div>
+
+  <section class="section wrap"><Standards /></section>
+
+  <section class="section wrap faq" id="faq">
+    <h2>Common questions</h2>
+    <div>
+      {faqs.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
+    </div>
+  </section>
+
+  <div class="wrap section">
+    <p class="note" id="it-services">
+      URPS also builds software: web and mobile apps, APIs, cloud and automation. <a href="/contact.html?need=it">Ask about IT services</a>
+    </p>
+    <Closing title="Tell us what your site needs" />
+  </div>
+</Base>

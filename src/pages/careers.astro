@@ -1,0 +1,103 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import FormSettings from '../components/FormSettings.astro';
+import { company } from '../data/company';
+import jobsFile from '../data/jobs.yaml?raw';
+
+// Collections come back sorted by id, so restore the order used in jobs.yaml.
+const order = [...jobsFile.matchAll(/^([\w-]+):/gm)].map((m) => m[1]);
+const jobs = (await getCollection('jobs')).sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
+const whatsapp = `${company.whatsapp}?text=${encodeURIComponent('Hello, I want to apply for a job at URPS.')}`;
+---
+
+<Base
+  title="Security Guard Jobs in Lucknow and Uttar Pradesh | URPS Careers"
+  description="Apply for security guard, housekeeping, loader, operator and admin work with URPS in Lucknow and across Uttar Pradesh."
+  path="/careers.html"
+>
+  <PageHead title="Work with URPS" text="We recruit guards and site staff for client sites in Lucknow and across Uttar Pradesh.">
+    <p class="hindi" lang="hi">गार्ड, हाउसकीपिंग, लोडर और अन्य काम के लिए आवेदन करें। नीचे फ़ॉर्म भरें या व्हाट्सऐप पर संदेश भेजें।</p>
+    <div class="actions">
+      <a class="button button--red" href="#apply">Apply now</a>
+      <a class="button button--line" href={whatsapp} rel="noopener">Apply on WhatsApp</a>
+    </div>
+  </PageHead>
+
+  <section class="section wrap">
+    <div class="section__head"><h2>Roles we recruit for</h2></div>
+    <ul class="jobs">
+      {jobs.map(({ id, data }) => (
+        <li>
+          <h3>{data.title}{data.titleHindi && <span lang="hi">{data.titleHindi}</span>}</h3>
+          <p>
+            {data.about}
+            {(data.city || data.openings) && (
+              <span class="meta">{[data.city, data.openings && `${data.openings} openings`].filter(Boolean).join(', ')}</span>
+            )}
+          </p>
+          <a href="#apply" data-role={id} aria-label={`Apply for ${data.title}`}>Apply</a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="section wrap">
+    <h2>How hiring works</h2>
+    <ol class="standards standards--three">
+      <li><strong>Apply</strong><span>Send the form below, or message us on WhatsApp.</span></li>
+      <li><strong>Verification</strong><span>We complete KYC, and police verification for guards.</span></li>
+      <li><strong>Training and posting</strong><span>You go through training and onboarding for your site.</span></li>
+    </ol>
+  </section>
+
+  <section class="contact" id="apply">
+    <div class="wrap contact__grid">
+      <div>
+        <h2>Apply for a job</h2>
+        <p>If there is a role that suits you, our team will call you on the number you give.</p>
+        <p>To share a CV, send it on <a href={whatsapp} rel="noopener">WhatsApp</a> or email it to <a href={`mailto:${company.email}?subject=Job%20application`}>{company.email}</a>.</p>
+      </div>
+      <form action={`https://formsubmit.co/${company.email}`} method="POST">
+        <FormSettings subject="URPS job application" next="/application-sent.html" />
+        <label>Your name <span lang="hi">नाम</span> <input name="name" autocomplete="name" minlength="2" maxlength="80" required /></label>
+        <label>Phone <span lang="hi">मोबाइल नंबर</span> <input type="tel" name="phone" autocomplete="tel" pattern="[0-9+\(\)\s\-]{7,20}" title="Enter a valid phone number" maxlength="20" required /></label>
+        <label>City or district <span lang="hi">शहर / ज़िला</span> <input name="city" autocomplete="address-level2" maxlength="80" required /></label>
+        <label>
+          Role <span lang="hi">काम</span>
+          <select name="role" required>
+            <option value="">Choose a role</option>
+            {jobs.map(({ id, data }) => <option data-role={id}>{data.title}</option>)}
+            <option>Other</option>
+          </select>
+        </label>
+        <label>
+          Experience <span lang="hi">अनुभव</span>
+          <select name="experience">
+            <option>No experience</option>
+            <option>Less than 1 year</option>
+            <option>1 to 3 years</option>
+            <option>More than 3 years</option>
+            <option>Ex-serviceman</option>
+          </select>
+        </label>
+        <label>Email <span class="optional">(optional)</span> <input type="email" name="email" autocomplete="email" /></label>
+        <label class="full">Anything else we should know? <span class="optional">(optional)</span> <textarea name="message" rows="3" maxlength="1000"></textarea></label>
+        <label class="check full"><input type="checkbox" name="adult" value="yes" required /> <span>I am 18 or older. <span lang="hi">मेरी उम्र 18 साल या उससे ज़्यादा है।</span></span></label>
+        <label class="check full"><input type="checkbox" name="consent" value="yes" required /> <span>I agree that URPS can use these details to consider my application and contact me. See our <a href="/privacy.html">privacy policy</a>.</span></label>
+        <button class="button button--red" type="submit">Send application</button>
+      </form>
+    </div>
+  </section>
+</Base>
+
+<script>
+  // "Apply" next to a role preselects that role in the form.
+  document.querySelectorAll<HTMLAnchorElement>('a[data-role]').forEach((link) =>
+    link.addEventListener('click', () => {
+      const option = document.querySelector<HTMLOptionElement>(`option[data-role="${link.dataset.role}"]`);
+      if (option) option.selected = true;
+    }),
+  );
+</script>

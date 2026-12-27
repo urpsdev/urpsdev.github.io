@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
+import Closing from '../components/Closing.astro';
 import ClientTile from '../components/ClientTile.astro';
 import { sectors, sectorIds } from '../data/sectors';
 
@@ -41,9 +42,6 @@ const groups = sectorIds
         </section>
       ))
     }
-    <div class="closing">
-      <h2>Need guards or manpower for a similar site?</h2>
-      <a class="button button--red" href="/#contact-us">Request a quote</a>
-    </div>
+    <Closing title="Need guards or manpower for a similar site?" />
   </div>
 </Base>

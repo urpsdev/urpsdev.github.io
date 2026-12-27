@@ -1,0 +1,54 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Closing from '../components/Closing.astro';
+import { company, registrations } from '../data/company';
+---
+
+<Base
+  title="Licences and Compliance | URPS"
+  description="URPS licences and registrations: PSARA, ISO 9001:2015, EPFO, ESIC, GST and MSME. Request certificate copies for tenders and vendor onboarding."
+  path="/compliance.html"
+>
+  <PageHead title="Licences and compliance" text="The registrations your procurement, HR and legal teams will ask for." />
+
+  <section class="section wrap">
+    <table class="registrations">
+      <caption class="visually-hidden">URPS licences and registrations</caption>
+      <thead>
+        <tr><th scope="col">Registration</th><th scope="col">What it covers</th><th scope="col">Number</th></tr>
+      </thead>
+      <tbody>
+        {registrations.map((r) => (
+          <tr>
+            <th scope="row">{r.name}</th>
+            <td>{r.covers}</td>
+            <td class:list={{ muted: !r.number }}>{r.number ?? 'Copy on request'}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </section>
+
+  <section class="section wrap about">
+    <div>
+      <h2>Documents for tenders and vendor onboarding</h2>
+      <p>Tell us which certificates you need and where to send them, and we will share copies with your team.</p>
+      <a class="button button--red" href="/contact.html?need=documents">Request documents</a>
+    </div>
+    <dl class="contact__details">
+      <div><dt>Registered name</dt><dd>{company.legalName}</dd></div>
+      <div><dt>Head office</dt><dd>{company.address}</dd></div>
+    </dl>
+  </section>
+
+  <section class="section wrap about">
+    <div>
+      <h2>Who we put on your site</h2>
+      <p>Guards are deployed with KYC and police verification, after structured training and onboarding. Operations and field supervision run 24 hours a day, and sites are audited.</p>
+      <p><a href="/services.html">See our services</a></p>
+    </div>
+  </section>
+
+  <div class="wrap section"><Closing title="Ready to compare us for your site?" /></div>
+</Base>

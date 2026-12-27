@@ -1,0 +1,8 @@
+---
+import { standards } from '../data/company';
+---
+
+<h2>How we keep a site covered</h2>
+<dl class="standards">
+  {standards.map(([name, text]) => <div><dt>{name}</dt><dd>{text}</dd></div>)}
+</dl>
