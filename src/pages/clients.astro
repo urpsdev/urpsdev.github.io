@@ -1,0 +1,49 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import ClientTile from '../components/ClientTile.astro';
+import { sectors, sectorIds } from '../data/sectors';
+
+const clients = await getCollection('clients');
+const groups = sectorIds
+  .map((id) => ({
+    id,
+    title: sectors[id],
+    clients: clients
+      .filter((c) => c.data.sector === id)
+      .sort((a, b) => (a.data.featured ?? 1e6) - (b.data.featured ?? 1e6) || a.data.name.localeCompare(b.data.name)),
+  }))
+  .filter((g) => g.clients.length > 0);
+---
+
+<Base
+  title="Our Clients | URPS Security Services"
+  description="Government departments, builders, energy companies, hospitals and schools that have worked with URPS for security guards and manpower in Uttar Pradesh."
+  path="/clients.html"
+>
+  <div class="page-head">
+    <div class="wrap">
+      <h1>Our clients</h1>
+      <p>Organisations we have supported with security guards and manpower.</p>
+      <nav aria-label="Client sectors">
+        {groups.map((g) => <a href={`#${g.id}`}>{g.title}</a>)}
+      </nav>
+    </div>
+  </div>
+  <div class="wrap">
+    {
+      groups.map((g) => (
+        <section class="sector" id={g.id}>
+          <h2>{g.title}</h2>
+          <ul class="clients">
+            {g.clients.map((client) => <ClientTile client={client} />)}
+          </ul>
+        </section>
+      ))
+    }
+    <div class="closing">
+      <h2>Need guards or manpower for a similar site?</h2>
+      <a class="button button--red" href="/#contact-us">Request a quote</a>
+    </div>
+  </div>
+</Base>

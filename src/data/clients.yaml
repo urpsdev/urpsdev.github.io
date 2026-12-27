@@ -1,0 +1,115 @@
+# Client list. The home page and the Clients page are both built from this file.
+#
+# To add a client, copy one block and change it:
+#
+#   short-name-with-dashes:
+#     name: Full client name
+#     sector: government | infrastructure | energy | realestate | healthcare | education
+#     city: Lucknow              (optional)
+#     logo: file-name.png        (optional; put the file in src/assets/clients)
+#     featured: 13               (optional; shows it on the home page, in this position)
+#
+# A client without a logo is shown as a name tile.
+
+larsen-toubro:
+  name: Larsen & Toubro
+  sector: infrastructure
+  logo: larsen-toubro.png
+  featured: 1
+
+up-housing-development-board:
+  name: UP Housing & Development Board
+  sector: government
+  logo: up-housing-development-board.png
+  featured: 2
+
+irrigation-water-resources-up:
+  name: Irrigation & Water Resources Department, UP
+  sector: government
+  logo: irrigation-water-resources-up.png
+  featured: 3
+
+state-election-commission-up:
+  name: State Election Commission, UP
+  sector: government
+  logo: state-election-commission-up.png
+  featured: 4
+
+mandi-parishad-up:
+  name: Mandi Parishad, UP
+  sector: government
+  logo: mandi-parishad-up.png
+  featured: 5
+
+eldeco:
+  name: Eldeco
+  sector: realestate
+  logo: eldeco.png
+  featured: 6
+
+birla-open-minds:
+  name: Birla Open Minds International School
+  sector: education
+  logo: birla-open-minds.png
+  featured: 7
+
+delhi-public-school:
+  name: Delhi Public School
+  sector: education
+  logo: delhi-public-school.png
+  featured: 8
+
+career-institute:
+  name: Career Institute of Medical Sciences & Hospital
+  sector: healthcare
+  city: Lucknow
+  logo: career-institute.png
+  featured: 9
+
+gps-renewables:
+  name: GPS Renewables
+  sector: energy
+  logo: gps-renewables.png
+  featured: 10
+
+rays-power-infra:
+  name: Rays Power Infra
+  sector: energy
+  logo: rays-power-infra.png
+  featured: 11
+
+kcc-buildcon:
+  name: KCC Buildcon
+  sector: infrastructure
+  logo: kcc-buildcon.png
+  featured: 12
+
+gandharva-infrastructure:
+  name: Gandharva Infrastructure & Projects
+  sector: infrastructure
+  logo: gandharva-infrastructure.png
+
+ganatra-heavy-lifters:
+  name: Ganatra Heavy Lifters
+  sector: infrastructure
+  logo: ganatra-heavy-lifters.png
+
+ga-infra:
+  name: GA Infra
+  sector: infrastructure
+  logo: ga-infra.png
+
+ss-constructions:
+  name: SS Constructions
+  sector: infrastructure
+  logo: ss-constructions.png
+
+shri-bala-ji-construction:
+  name: Shri Bala Ji Construction Company
+  sector: infrastructure
+  logo: shri-bala-ji-construction.png
+
+desire:
+  name: Desire
+  sector: energy
+  logo: desire.png

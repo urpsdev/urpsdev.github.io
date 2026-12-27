@@ -1,0 +1,121 @@
+---
+import '@fontsource-variable/archivo/wdth.css';
+import '../styles/global.css';
+import { Image } from 'astro:assets';
+import logo from '../assets/logo.png';
+import { company, registrations } from '../data/company';
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+  noindex?: boolean;
+}
+
+const { title, description, path, noindex = false } = Astro.props;
+const canonical = new URL(path, company.url).href;
+const nav = [
+  ['Services', '/#services'],
+  ['Clients', '/clients.html'],
+  ['Compliance', '/#compliance'],
+  ['About', '/#about'],
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow'} />
+    {!noindex && <link rel="canonical" href={canonical} />}
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#17163d" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={company.name} />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:image" content={`${company.url}/og.jpg`} />
+    <meta property="og:image:alt" content="URPS guards standing in formation at a client site" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to main content</a>
+
+    <header class="site-header">
+      <div class="wrap site-header__row">
+        <a class="brand" href="/" aria-label={`${company.name}, home`}>
+          <Image src={logo} alt="" width={37} height={48} densities={[1, 2]} loading="eager" />
+          <span>Urban &amp; Rural<br />Protection Services</span>
+        </a>
+        <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+        <nav id="site-nav" class="site-nav" aria-label="Main">
+          {nav.map(([label, href]) => <a href={href} aria-current={href === path ? 'page' : undefined}>{label}</a>)}
+          <a class="site-nav__phone" href={`tel:${company.phones[0].tel}`}>{company.phones[0].label}</a>
+          <a class="button button--red" href="/#contact-us">Request a quote</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main"><slot /></main>
+
+    <footer class="site-footer">
+      <div class="wrap site-footer__grid">
+        <div>
+          <p class="site-footer__name">{company.legalName}</p>
+          <p>{company.address}</p>
+          <p>CIN {registrations.find((r) => r.name.includes('CIN'))?.number}</p>
+        </div>
+        <ul>
+          <li><a href="/#services">Services</a></li>
+          <li><a href="/clients.html">Clients</a></li>
+          <li><a href="/#compliance">Compliance</a></li>
+          <li><a href="/#about">About</a></li>
+          <li><a href="/#contact-us">Contact</a></li>
+        </ul>
+        <ul>
+          {company.phones.map((p) => <li><a href={`tel:${p.tel}`}>{p.label}</a></li>)}
+          <li><a href={company.whatsapp} rel="noopener">WhatsApp</a></li>
+          <li><a href={`mailto:${company.email}`}>{company.email}</a></li>
+          <li><a href="/assets/urps.vcf" download>Save our contact card</a></li>
+        </ul>
+      </div>
+      <div class="wrap site-footer__legal">
+        <span>© {new Date().getFullYear()} {company.name}</span>
+        <a href="/privacy.html">Privacy policy</a>
+        <a href="/terms.html">Terms and conditions</a>
+      </div>
+    </footer>
+
+    <a class="whatsapp" href={company.whatsapp} rel="noopener">WhatsApp</a>
+
+    <script>
+      const button = document.querySelector<HTMLButtonElement>('.menu-button');
+      const nav = document.getElementById('site-nav');
+      const setOpen = (open: boolean) => {
+        button?.setAttribute('aria-expanded', String(open));
+        nav?.classList.toggle('is-open', open);
+      };
+      button?.addEventListener('click', () => setOpen(button.getAttribute('aria-expanded') !== 'true'));
+      nav?.addEventListener('click', (e) => {
+        if ((e.target as HTMLElement).closest('a')) setOpen(false);
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && button?.getAttribute('aria-expanded') === 'true') {
+          setOpen(false);
+          button.focus();
+        }
+      });
+
+      // The old site cached its files with a service worker. The new /sw.js clears that cache.
+      navigator.serviceWorker?.getRegistrations().then((all) => all.forEach((r) => r.update().catch(() => {})));
+    </script>
+  </body>
+</html>
